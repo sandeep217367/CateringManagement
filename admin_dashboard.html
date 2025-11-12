@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Royal Catering</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Admin navbar -->
+    <nav class="admin-nav">
+        <div class="nav-inner container">
+            <div class="brand"><strong>Royal Catering - Admin</strong></div>
+            <ul class="nav-links">
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="manage_bookings.html">Bookings</a></li>
+                <li><a href="manage_menu.html">Menu</a></li>
+                <li><a href="manage_users.html">Users</a></li>
+                <li><a href="admin_reports.html">Reports</a></li>
+                <li><a href="manage_messages.html">Messages</a></li>
+                <li><a href="#" id="adminNavLogout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <style>
+        /* Make admin dashboard content fill viewport minus navbar */
+        .admin-card{min-height:calc(100vh - 72px);padding:30px;margin-top:20px;max-width:1200px}
+        .admin-card-header{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    </style>
+
+    <div class="container">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <div>
+                    <h1 id="title">Admin Dashboard</h1>
+                    <p id="welcomeText">Welcome, Admin. Choose a section to manage:</p>
+                </div>
+            </div>
+
+            <!-- Large banner card -->
+            <div class="admin-banner">
+                <img src="https://img.freepik.com/premium-photo/traditional-presentation-of-south-indian-foods_1177187-245524.jpg" alt="banner">
+                <div class="banner-content">
+                    <h2>Catering & Events</h2>
+                    <p>Professional catering services tailored for events of any size — manage menus and bookings here.</p>
+                </div>
+            </div>
+
+            <!-- Options grid -->
+            <div class="admin-grid">
+                <a href="manage_users.html" class="admin-tile">
+                    <h4>Users</h4>
+                    <p>Create, edit, and manage users</p>
+                </a>
+
+                <a href="manage_menu.html" class="admin-tile">
+                    <h4>Menu</h4>
+                    <p>Manage menu items and prices</p>
+                </a>
+
+                <a href="manage_bookings.html" class="admin-tile">
+                    <h4>Bookings</h4>
+                    <p>View and manage customer bookings</p>
+                </a>
+
+                <a href="admin_reports.html" class="admin-tile">
+                    <h4>Reports</h4>
+                    <p>View sales and booking reports</p>
+                </a>
+
+                <a href="manage_messages.html" class="admin-tile">
+                    <h4>Messages</h4>
+                    <p>View and manage contact messages</p>
+                </a>
+
+                <a href="index.html" class="admin-tile">
+                    <h4>Back to Site</h4>
+                    <p>Go to the public homepage</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+            if (!admin) { window.location.href = 'admin_login.html'; return; }
+            document.getElementById('title').textContent = `Admin Dashboard`;
+            document.getElementById('welcomeText').textContent = `Welcome, ${admin.name}. Choose a section to manage:`;
+        });
+    </script>
+</body>
+</html>

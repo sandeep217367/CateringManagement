@@ -1,0 +1,74 @@
+/* Additional Booking Summary Styles */
+.booking-summary {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.booking-summary h4 {
+    color: #0f172a;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+}
+
+.summary-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.summary-row span:first-child {
+    color: #64748b;
+}
+
+.summary-row span:last-child {
+    color: #0f172a;
+    font-weight: 500;
+}
+
+.summary-items {
+    margin: 16px 0;
+}
+
+.summary-items .item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.summary-items .item .qty {
+    color: #64748b;
+    margin-right: 8px;
+}
+
+.summary-items .item .price {
+    color: #ef4444;
+    font-weight: 500;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 2px solid #f1f5f9;
+}
+
+.summary-total strong {
+    color: #0f172a;
+    font-size: 1.1rem;
+}
+
+.summary-total strong:last-child {
+    color: #ef4444;
+}

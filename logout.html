@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Logout - Royal Catering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container form-container">
+    <h2>Logging out...</h2>
+    <p id="msg">Please wait while we log you out.</p>
+  </div>
+
+  <script>
+    // Clear client-side auth tokens and redirect to home
+    (function(){
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('currentAdmin');
+      // Optionally clear any other session-like keys
+      if (typeof updateAdminNav === 'function') updateAdminNav();
+      setTimeout(function(){
+        window.location.href = 'index.html';
+      }, 600);
+    })();
+  </script>
+</body>
+</html>

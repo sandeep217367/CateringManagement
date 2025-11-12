@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Reports</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Make reports container fill viewport minus navbar */
+    .dashboard { min-height: calc(100vh - 70px); display:flex; flex-direction:column; justify-content:flex-start; padding-top:28px }
+    .dashboard > #reports { margin-top: 12px }
+  </style>
+</head>
+<body>
+  <!-- Admin navbar -->
+    <nav class="admin-nav">
+    <div class="nav-inner container">
+      <div class="brand"><strong>Royal Catering - Admin</strong></div>
+      <ul class="nav-links">
+        <li><a href="admin_dashboard.html">Dashboard</a></li>
+        <li><a href="manage_bookings.html">Bookings</a></li>
+        <li><a href="manage_menu.html">Menu</a></li>
+        <li><a href="manage_users.html">Users</a></li>
+        <li><a href="admin_reports.html">Reports</a></li>
+        <li><a href="manage_messages.html">Messages</a></li>
+        <li><a href="#" id="adminNavLogout">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="dashboard container">
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <h1 style="color:#e74c3c;font-size:2.2rem;margin-bottom:0.2rem;">📊 Reports</h1>
+      <p style="color:#6b7280;margin-top:0;">Summary of bookings and revenue</p>
+    </div>
+
+    <div id="reports"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+      if (!admin) { window.location.href = 'admin_login.html'; return; }
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      const el = document.getElementById('reports');
+      if (!bookings || bookings.length === 0) {
+        el.innerHTML = '<div class="alert alert-info">No bookings yet to report.</div>';
+        return;
+      }
+
+      const totalBookings = bookings.length;
+      const revenue = bookings.reduce((s,b)=>s + (parseFloat(b.total_cost) || 0), 0);
+      const byStatus = bookings.reduce((acc,b)=>{ acc[b.status] = (acc[b.status]||0)+1; return acc; }, {});
+
+      const stats = document.createElement('div');
+      stats.className = 'dashboard-grid';
+      stats.innerHTML = `
+        <div class="dashboard-card"><h3>Total Bookings</h3><p>${totalBookings}</p></div>
+        <div class="dashboard-card"><h3>Total Revenue</h3><p>₹${revenue.toFixed(2)}</p></div>
+        <div class="dashboard-card"><h3>By Status</h3><p>${Object.entries(byStatus).map(([k,v])=>`${k}: ${v}`).join('<br>')}</p></div>
+      `;
+
+      const recent = document.createElement('div');
+      recent.className = 'dashboard-card';
+      recent.innerHTML = '<h3>Recent Bookings</h3>' + bookings.slice().reverse().slice(0,6).map(b=>`<div style="padding:0.4rem 0;border-top:1px solid #eef2f7;"><strong>${b.event_type}</strong> — ${b.user_name || 'Guest'} — ₹${(parseFloat(b.total_cost)||0).toFixed(2)}</div>`).join('');
+
+      el.appendChild(stats);
+      el.appendChild(recent);
+    });
+  </script>
+  <script>
+    const navLogout = document.getElementById('adminNavLogout');
+    if (navLogout) navLogout.addEventListener('click', (e)=>{ e.preventDefault(); localStorage.removeItem('currentAdmin'); window.location.href='admin_login.html'; });
+  </script>
+</body>
+</html>

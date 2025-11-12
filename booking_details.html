@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Details - Royal Catering</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fas fa-utensils"></i> Royal Catering</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <li><a class="nav-link" href="view_booking.html">My Bookings</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="container dashboard">
+        <div id="bookingDetails"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = parseInt(localStorage.getItem('viewBookingId')) || null;
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const b = bookings.find(x => x.id === id);
+            const el = document.getElementById('bookingDetails');
+            if (!b) {
+                el.innerHTML = '<div class="alert alert-info">Booking not found.</div>';
+                return;
+            }
+            const html = `
+                <div class="dashboard-card">
+                    <h3>Booking #${b.id}</h3>
+                    <p><strong>Event:</strong> ${b.event_type}</p>
+                    <p><strong>Date:</strong> ${b.event_date} ${b.event_time}</p>
+                    <p><strong>Guests:</strong> ${b.guests}</p>
+                    <p><strong>Venue:</strong> ${b.venue}</p>
+                    <p><strong>Total:</strong> ₹${parseFloat(b.total_cost).toFixed(2)}</p>
+                    <p><strong>Status:</strong> <span class="status-badge status-${b.status.toLowerCase()}">${b.status}</span></p>
+                </div>
+            `;
+            el.innerHTML = html;
+        });
+    </script>
+</body>
+</html>

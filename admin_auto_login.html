@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Auto Login (Demo)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container form-container">
+    <h2>Admin Auto Login</h2>
+    <p>This will set a demo admin session in your browser and redirect you to the Admin Dashboard.</p>
+    <div style="display:flex;gap:8px;">
+      <button id="loginBtn" class="btn btn-primary">Auto Login as Admin</button>
+      <a href="admin_login.html" class="btn btn-secondary">Back to Admin Login</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      localStorage.setItem('currentAdmin', JSON.stringify({ username: 'admin', name: 'Administrator' }));
+      if (typeof updateAdminNav === 'function') updateAdminNav();
+      window.location.href = 'admin_dashboard.html';
+    });
+  </script>
+</body>
+</html>

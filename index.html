@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Catering - Premium Catering Services</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fas fa-utensils"></i> Royal Catering</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="#home">Home</a></li>
+                <li><a class="nav-link" href="#services">Services</a></li>
+                <li><a class="nav-link" href="#menu">Menu</a></li>
+                <li><a class="nav-link" href="#contact">Contact</a></li>
+                 <li><a class="nav-link" href="#" id="navBookLink">Book Now</a></li>
+                 <!-- guest-only links -->
+                 <li class="nav-guest"><a class="nav-link" href="register.html">Register</a></li>
+                 <li class="nav-guest"><a class="nav-link" href="login.html">Login</a></li>
+                 <!-- user-only links -->
+                 <li class="nav-user" style="display:none"><a class="nav-link" href="view_booking.html">My Bookings</a></li>
+                 <li class="nav-user" style="display:none"><a class="nav-link" href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Delicious Catering for Every Occasion</h1>
+            <p>We provide premium catering services for weddings, corporate events, parties, and more.</p>
+                <div class="hero-buttons">
+                <a class="btn btn-primary" href="#" id="bookNowBtn">Book Now</a>
+                <a class="btn btn-secondary" href="#menu">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-full">
+        <div class="services-inner container">
+            <h2 class="services-title">Our Services</h2>
+            <div class="services-cards">
+                <div class="service-card big">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Wedding Catering</h3>
+                    <p>Make your special day perfect with our elegant wedding catering services</p>
+                </div>
+                <div class="service-card big">
+                    <div class="service-icon"><i class="fas fa-birthday-cake"></i></div>
+                    <h3>Birthday Parties</h3>
+                    <p>Celebrate birthdays with delicious food and memorable experiences</p>
+                </div>
+                <div class="service-card big">
+                    <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Corporate Events</h3>
+                    <p>Professional catering for business meetings and corporate gatherings</p>
+                </div>
+                <div class="service-card big">
+                    <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Special Occasions</h3>
+                    <p>From anniversaries to graduations, we cater to all your special moments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-full">
+        <div class="menu-inner container">
+            <h2 class="menu-title">Our Menu</h2>
+            <div class="menu-cards">
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Vegetarian</h3>
+                    <p>Fresh, flavorful vegetarian dishes</p>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <h3>Non-Vegetarian</h3>
+                    <p>Rich and aromatic non-veg specialties</p>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                    <h3>Beverages</h3>
+                    <p>Refreshing drinks and beverages</p>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas fa-ice-cream"></i></div>
+                    <h3>Desserts</h3>
+                    <p>Sweet endings to perfect meals</p>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:36px;"><a class="btn btn-primary" href="booking.html">View Full Menu & Book</a></div>
+        </div>
+    </section>
+
+    <section class="why-choose-us">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <p>Experienced chefs, fresh ingredients, and flawless service.</p>
+            <div class="features-grid">
+                <div class="feature"><i class="fas fa-star"></i><h4>Quality</h4><p>Top quality ingredients and presentation.</p></div>
+                <div class="feature"><i class="fas fa-shield-alt"></i><h4>Reliability</h4><p>On-time and professional service.</p></div>
+                <div class="feature"><i class="fas fa-users"></i><h4>Experienced Team</h4><p>Skilled staff for all event types.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-full">
+        <div class="contact-full-inner container">
+            <h2 class="center-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-left">
+                    <div class="contact-info">
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><h4>Address</h4><p>123 Food Street, Culinary City, CC 12345</p></div></div>
+                        <div class="info-item"><i class="fas fa-phone"></i><div><h4>Phone</h4><p>+91 98765 43210</p></div></div>
+                        <div class="info-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p>info@royalcatering.com</p></div></div>
+                    </div>
+                </div>
+                <div class="contact-right">
+                    <div class="contact-card">
+                        <form id="contactForm" action="#" method="POST">
+                            <input class="form-control" name="name" placeholder="Your Name" required>
+                            <input class="form-control" name="email" type="email" placeholder="Your Email" required>
+                            <input class="form-control" name="phone" placeholder="Your Phone">
+                            <textarea class="form-control" name="message" rows="6" placeholder="Your Message" required></textarea>
+                            <button class="btn btn-primary" type="submit">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo"><i class="fas fa-utensils"></i> Royal Catering</div>
+            <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li></ul></div>
+            <div class="footer-section"><h4>Contact</h4><p>info@royalcatering.com</p></div>
+        </div>
+        <div class="footer-bottom">&copy; 2025 Royal Catering. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <!-- Admin quick return banner (shows only when admin logged in) -->
+    <script>
+        (function(){
+            document.addEventListener('DOMContentLoaded', () => {
+                try {
+                    const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+                    if (!admin) return;
+
+                    const banner = document.createElement('div');
+                    banner.style.cssText = 'position:fixed;right:20px;bottom:20px;background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.08);z-index:9999;display:flex;gap:8px;align-items:center;';
+                    banner.innerHTML = `<strong style="color:#e74c3c">Admin: ${admin.name}</strong><button id="adminBackBtn" class="btn btn-outline">Back to Admin</button><button id="adminQuickLogout" class="btn btn-warning">Logout Admin</button>`;
+                    document.body.appendChild(banner);
+
+                    // Back button should navigate to admin dashboard without logging out
+                    document.getElementById('adminBackBtn').addEventListener('click', () => {
+                        window.location.href = 'admin_dashboard.html';
+                    });
+
+                    // Logout admin (explicit action)
+                    document.getElementById('adminQuickLogout').addEventListener('click', () => {
+                        localStorage.removeItem('currentAdmin');
+                        if (typeof updateAdminNav === 'function') updateAdminNav();
+                        banner.remove();
+                        showAlert('Admin logged out', 'info');
+                    });
+                } catch(e) { /* ignore */ }
+            });
+        })();
+    </script>
+    <script>
+        // Book Now handlers - require login
+        (function(){
+            function ensureLoginThen(path) {
+                const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                if (!user) {
+                    window.location.href = `login.html?next=${encodeURIComponent(path)}`;
+                } else {
+                    window.location.href = path;
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('bookNowBtn');
+                const start = document.getElementById('startBookingBtn');
+                const navBook = document.getElementById('navBookLink');
+                if (btn) btn.addEventListener('click', (e)=>{ e.preventDefault(); ensureLoginThen('booking.html'); });
+                if (start) start.addEventListener('click', (e)=>{ e.preventDefault(); ensureLoginThen('booking.html'); });
+                if (navBook) navBook.addEventListener('click', (e)=>{ e.preventDefault(); ensureLoginThen('booking.html'); });
+            });
+        })();
+    </script>
+</body>
+</html>

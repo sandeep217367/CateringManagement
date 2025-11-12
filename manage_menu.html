@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Menu - Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        <style>
+            /* highlight used when a new item is added */
+            .highlight { box-shadow: 0 6px 28px rgba(237, 100, 100, 0.18); border: 2px solid rgba(237, 100, 100, 0.9); transition: box-shadow 0.35s ease, border 0.35s ease; }
+        </style>
+    <style>
+        /* Menu admin cards */
+        .menu-cards{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:12px }
+        .menu-card{ background: #fff; border-radius:10px; padding:14px; box-shadow:0 12px 40px rgba(2,6,23,0.06); }
+        .menu-card h4{ margin:0 0 6px; color:#0f172a }
+        .menu-card .meta{ color:#64748b; font-size:0.95rem; margin-bottom:8px }
+        .menu-card .desc{ color:#334155; font-size:0.95rem; margin-bottom:12px }
+        .menu-card .card-actions{ display:flex; gap:8px; justify-content:flex-end }
+    </style>
+</head>
+<body>
+    <!-- Admin navbar -->
+    <nav class="admin-nav">
+        <div class="nav-inner container">
+            <div class="brand"><strong>Royal Catering - Admin</strong></div>
+            <ul class="nav-links">
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="manage_bookings.html">Bookings</a></li>
+                <li><a href="manage_menu.html">Menu</a></li>
+                <li><a href="manage_users.html">Users</a></li>
+                <li><a href="admin_reports.html">Reports</a></li>
+                <li><a href="manage_messages.html">Messages</a></li>
+                <li><a href="#" id="adminNavLogout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard container">
+
+        <div class="form-card">
+            <h2 class="add-heading">+ Add New Menu Item</h2>
+            <form id="menuForm">
+                <label>Item Name</label>
+                <input type="text" name="item_name" required />
+
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Seafood">Seafood</option>
+                    <option value="Beverage">Beverage</option>
+                </select>
+
+                <label>Price (₹)</label>
+                <input type="number" name="price" min="0" step="0.01" required />
+
+                <label>Description</label>
+                <textarea name="description" rows="4"></textarea>
+
+                <label style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;"><input type="checkbox" name="is_available" checked /> Available for booking</label>
+
+                <div style="margin-top:1rem; text-align:center;">
+                    <button type="submit" class="btn btn-primary">Add Item</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Admin category filter -->
+        <div style="margin-top:1.5rem;display:flex;gap:8px;align-items:center;">
+            <div id="adminMenuCategoryNav" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button class="cat-btn active" data-cat="all" style="padding:8px 12px;border-radius:8px;border:1px solid #eee;background:#ef4444;color:#fff">All</button>
+                <button class="cat-btn" data-cat="Vegetarian" style="padding:8px 12px;border-radius:8px;border:1px solid transparent;">Vegetarian</button>
+                <button class="cat-btn" data-cat="Non-Vegetarian" style="padding:8px 12px;border-radius:8px;border:1px solid transparent;">Non-Vegetarian</button>
+                <button class="cat-btn" data-cat="Dessert" style="padding:8px 12px;border-radius:8px;border:1px solid transparent;">Dessert</button>
+                <button class="cat-btn" data-cat="Beverage" style="padding:8px 12px;border-radius:8px;border:1px solid transparent;">Drinks</button>
+            </div>
+        </div>
+
+        <div id="menuAdminList" style="margin-top:2rem;"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Use App's admin menu handlers
+        document.addEventListener('DOMContentLoaded', () => {
+            const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+            if (!admin) { window.location.href = 'admin_login.html'; return; }
+            if (window.App && typeof App.setupAdminMenu === 'function') App.setupAdminMenu();
+            if (window.App && typeof App.renderAdminMenu === 'function') App.renderAdminMenu();
+        });
+    </script>
+    <script>
+        const navLogout = document.getElementById('adminNavLogout');
+        if (navLogout) navLogout.addEventListener('click', (e)=>{ e.preventDefault(); localStorage.removeItem('currentAdmin'); window.location.href='admin_login.html'; });
+    </script>
+</body>
+</html>

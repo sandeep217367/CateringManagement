@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings - Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Full-container background for a professional look */
+        .dashboard {
+            min-height: calc(100vh - 70px);
+            padding-top:22px;
+            position:relative;
+            background-image: url(''); /* optional: set a URL to an image file here */
+            background-color: #f8fafc; /* fallback soft color */
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+        /* Subtle dark overlay to improve contrast */
+        .dashboard::before{
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(250,250,250,0.82));
+            pointer-events: none;
+        }
+        /* Make inner content sit above the background and overlay */
+        .dashboard > * { position: relative; z-index: 2 }
+        .table-container { margin-top:16px }
+        /* Use slightly translucent cards for filters so background shows subtly */
+        .dashboard-card { background: rgba(255,255,255,0.92); border-radius:10px; padding:12px; box-shadow:0 8px 24px rgba(15,23,42,0.06) }
+    </style>
+</head>
+<body>
+    <!-- Admin navbar -->
+    <nav class="admin-nav">
+        <div class="nav-inner container">
+            <div class="brand"><strong>Royal Catering - Admin</strong></div>
+            <ul class="nav-links">
+                <li><a href="admin_dashboard.html">Dashboard</a></li>
+                <li><a href="manage_bookings.html">Bookings</a></li>
+                <li><a href="manage_menu.html">Menu</a></li>
+                <li><a href="manage_users.html">Users</a></li>
+                <li><a href="admin_reports.html">Reports</a></li>
+                <li><a href="manage_messages.html">Messages</a></li>
+                <li><a href="#" id="adminNavLogout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard container">
+        <div style="text-align:center;margin-bottom:1.5rem;">
+            <h1 style="color:#e74c3c;font-size:2.5rem;margin-bottom:0.2rem;">📅 Manage Bookings</h1>
+            <p style="color:#6b7280;margin-top:0;">View and manage all customer bookings</p>
+            <div style="margin-top:0.6rem;"><small id="bookingsCount"></small></div>
+        </div>
+
+        <!-- Filters card -->
+        <div class="dashboard-card" style="margin-bottom:1rem;">
+            <h3 style="color:#e74c3c;margin-top:0;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-filter"></i> Filters</h3>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+                <label>Status:
+                    <select id="filterStatus">
+                        <option value="all">All Bookings</option>
+                        <option>Pending</option>
+                        <option>Approved</option>
+                        <option>Completed</option>
+                        <option>Cancelled</option>
+                    </select>
+                </label>
+                <label>Search:
+                    <input id="filterSearch" placeholder="Customer name, event type, venue" style="min-width:220px;">
+                </label>
+                <div>
+                    <button id="doFilter" class="btn btn-primary">Filter</button>
+                    <button id="clearFilter" class="btn btn-secondary">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings header removed per request -->
+
+        <!-- Table -->
+        <div class="table-container">
+            <table class="table" id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Event Type</th>
+                        <th>Date & Time</th>
+                        <th>Guests</th>
+                        <th>Venue</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script>
+        (function(){
+            document.addEventListener('DOMContentLoaded', () => {
+                const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+                if (!admin) { window.location.href = 'admin_login.html'; return; }
+
+                const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+                const tableBody = document.querySelector('#bookingsTable tbody');
+                const countEl = document.getElementById('bookingsCount');
+                const statusFilter = document.getElementById('filterStatus');
+                const searchInput = document.getElementById('filterSearch');
+
+                function renderRows(list) {
+                    tableBody.innerHTML = '';
+                    list.forEach(b => {
+                        const tr = document.createElement('tr');
+                        const user = users.find(u => u.id === b.user_id) || { name: b.user_name || 'Guest' };
+                        tr.innerHTML = `
+                            <td>${b.id}</td>
+                            <td>${user.name}</td>
+                            <td>${b.event_type}</td>
+                            <td>${b.event_date} ${b.event_time || ''}</td>
+                            <td>${b.guests}</td>
+                            <td>${b.venue}</td>
+                            <td>₹${parseFloat(b.total_cost || 0).toFixed(2)}</td>
+                            <td><span class="status-badge status-${b.status.toLowerCase()}">${b.status}</span></td>
+                            <td>
+                                <a class="btn btn-secondary" href="get_admin_booking_details.html?id=${b.id}">View</a>
+                                <select data-id="${b.id}" class="status-select" style="margin-left:6px;">
+                                    <option ${b.status==='Pending'?'selected':''}>Pending</option>
+                                    <option ${b.status==='Approved'?'selected':''}>Approved</option>
+                                    <option ${b.status==='Completed'?'selected':''}>Completed</option>
+                                    <option ${b.status==='Cancelled'?'selected':''}>Cancelled</option>
+                                </select>
+                            </td>
+                        `;
+                        tableBody.appendChild(tr);
+                    });
+                }
+
+                function applyFilters() {
+                    const status = statusFilter.value;
+                    const q = (searchInput.value || '').toLowerCase().trim();
+                    let list = bookings.slice().sort((a,b)=>b.id-a.id);
+                    if (status && status !== 'all') list = list.filter(x => x.status === status);
+                    if (q) list = list.filter(x => {
+                        const user = users.find(u => u.id === x.user_id) || {}; 
+                        return (user.name || x.user_name || '').toLowerCase().includes(q) || (x.event_type||'').toLowerCase().includes(q) || (x.venue||'').toLowerCase().includes(q);
+                    });
+                    if (countEl) countEl.textContent = `(${list.length})`;
+                    renderRows(list);
+                    attachStatusHandlers();
+                }
+
+                function attachStatusHandlers() {
+                    document.querySelectorAll('.status-select').forEach(sel => {
+                        sel.addEventListener('change', e => {
+                            const id = parseInt(e.target.dataset.id);
+                            const bookingsData = JSON.parse(localStorage.getItem('bookings') || '[]');
+                            const idx = bookingsData.findIndex(x => x.id === id);
+                            if (idx !== -1) {
+                                bookingsData[idx].status = e.target.value;
+                                localStorage.setItem('bookings', JSON.stringify(bookingsData));
+                                showAlert('Status updated', 'success');
+                                // update local copy and reapply filters
+                                const pos = bookings.findIndex(x=>x.id===id);
+                                if (pos!==-1) bookings[pos].status = e.target.value;
+                                applyFilters();
+                            }
+                        });
+                    });
+                }
+
+                document.getElementById('doFilter').addEventListener('click', applyFilters);
+                document.getElementById('clearFilter').addEventListener('click', () => { statusFilter.value='all'; searchInput.value=''; applyFilters(); });
+
+                // initial render
+                applyFilters();
+            });
+        })();
+    </script>
+    <script>
+        const navLogout = document.getElementById('adminNavLogout');
+        if (navLogout) navLogout.addEventListener('click', (e)=>{ e.preventDefault(); localStorage.removeItem('currentAdmin'); window.location.href='admin_login.html'; });
+    </script>
+</body>
+</html>

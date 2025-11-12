@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Royal Catering</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fas fa-utensils"></i> Royal Catering</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <!-- guest-only links -->
+                <li class="nav-guest"><a class="nav-link" href="register.html">Register</a></li>
+                <li><a class="nav-link" href="#" id="navBookBtn">New Booking</a></li>
+                <li class="nav-guest"><a class="nav-link" href="login.html">Login</a></li>
+                <!-- user-only links -->
+               
+                <li class="nav-user" style="display:none"><a class="nav-link" href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="dashboard-hero">
+            <div class="dashboard-icon"><i class="fas fa-calendar-check"></i></div>
+            <h1>My Bookings</h1>
+            <p class="dashboard-sub">View and manage your catering bookings</p>
+        </div>
+        <div class="dashboard container">
+            <div id="bookingsList" class="table-container">
+            <table class="table" id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Event Type</th>
+                        <th>Date & Time</th>
+                        <th>Guests</th>
+                        <th>Venue</th>
+                        <th>Total Cost</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- populated by app.js -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script>
+        (function(){
+            document.addEventListener('DOMContentLoaded', () => {
+                const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+                if (!admin) return;
+                const banner = document.createElement('div');
+                banner.style.cssText = 'position:fixed;right:20px;bottom:20px;background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.08);z-index:9999;display:flex;gap:8px;align-items:center;';
+                banner.innerHTML = `<strong style="color:#e74c3c">Admin: ${admin.name}</strong><button id="adminBackBtn" class="btn btn-outline">Back to Admin</button><button id="adminQuickLogout" class="btn btn-warning">Logout Admin</button>`;
+                document.body.appendChild(banner);
+                document.getElementById('adminBackBtn').addEventListener('click', () => { window.location.href = 'admin_dashboard.html'; });
+                document.getElementById('adminQuickLogout').addEventListener('click', () => { localStorage.removeItem('currentAdmin'); if (typeof updateAdminNav === 'function') updateAdminNav(); banner.remove(); showAlert('Admin logged out', 'info'); });
+            });
+        })();
+    </script>
+        <script>
+            (function(){
+                document.addEventListener('DOMContentLoaded', () => {
+                    const navBook = document.getElementById('navBookBtn');
+                    if (navBook) {
+                        navBook.addEventListener('click', (e)=>{
+                            e.preventDefault();
+                            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                            if (!user) window.location.href = 'login.html?next=booking.html';
+                            else window.location.href = 'booking.html';
+                        });
+                    }
+                });
+            })();
+        </script>
+</body>
+</html>

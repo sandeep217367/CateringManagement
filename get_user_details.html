@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Details - Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container dashboard">
+    <div id="userDetails"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id')) || null;
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      const user = users.find(u => u.id === id);
+      const el = document.getElementById('userDetails');
+      if (!user) {
+        el.innerHTML = '<div class="alert alert-info">User not found</div>';
+        return;
+      }
+      const userBookings = bookings.filter(b => b.user_id === user.id);
+      let html = `<div class="dashboard-card"><h3>${user.name}</h3><p><strong>Email:</strong> ${user.email}</p><p><strong>Phone:</strong> ${user.phone || ''}</p></div>`;
+      if (userBookings.length) {
+        html += '<div class="table-container"><table class="table"><thead><tr><th>ID</th><th>Event</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+        userBookings.forEach(b => {
+          html += `<tr><td>${b.id}</td><td>${b.event_type}</td><td>${b.event_date}</td><td><span class="status-badge status-${b.status.toLowerCase()}">${b.status}</span></td></tr>`;
+        });
+        html += '</tbody></table></div>';
+      } else {
+        html += '<div class="alert alert-info">No bookings for this user.</div>';
+      }
+      el.innerHTML = html;
+    });
+  </script>
+</body>
+</html>

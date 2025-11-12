@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Royal Catering</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <style>
+        /* Admin login card tweaks */
+        .admin-card {
+            max-width: 520px;
+            margin: 120px auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+        .admin-hero { text-align:center;margin-bottom:18px }
+        .admin-hero .shield { font-size:36px;color:#e74c3c;margin-bottom:8px }
+        .admin-hero h1 { color:#e74c3c;font-size:32px;margin:0 0 6px }
+        .admin-hero p { color:#666;margin:0 0 18px }
+        .form-group input { background:#eef6ff; border-radius:8px; padding:14px; border:1px solid #e6eef8 }
+        .btn-outline { border: 2px solid #e74c3c; background: transparent; color: #e74c3c; padding:10px 18px; border-radius:8px }
+        .form-footer { margin-top:10px;color:#666 }
+        .creds { margin-top:10px;color:#666;font-size:0.95rem }
+        .creds strong { font-weight:700 }
+    </style>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fas fa-utensils"></i> Royal Catering - Admin</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html">Public Site</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-card">
+        <div class="admin-hero">
+            <div class="shield"><i class="fas fa-shield-alt"></i></div>
+            <h1>Admin Login</h1>
+            <p>Access the admin dashboard</p>
+        </div>
+
+        <form id="adminLoginForm" action="#" method="POST">
+            <div class="form-group"><label for="username"><i class="fas fa-user"></i> Username</label><input id="username" name="username" required></div>
+            <div class="form-group"><label for="password"><i class="fas fa-lock"></i> Password</label><input id="password" name="password" type="password" required></div>
+            <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+
+        <div class="creds">Default credentials: <strong>admin / admin123</strong></div>
+        <div class="form-footer"><a href="login.html">Customer Login</a></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // If already logged in as admin redirect to dashboard
+            const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+            if (admin) {
+                window.location.href = 'admin_dashboard.html';
+                return;
+            }
+            // app.setupAdminLogin is run during App.init; call App.init if available
+            if (window.App && typeof App.setupAdminLogin === 'function') {
+                App.setupAdminLogin();
+            }
+        });
+    </script>
+</body>
+</html>

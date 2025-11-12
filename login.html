@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Royal Catering</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fas fa-utensils"></i> Royal Catering</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <li><a class="nav-link" href="register.html">Register</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <style>
+        /* Customer login card */
+        .login-card {
+            max-width: 520px;
+            margin: 120px auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+        }
+        .login-hero { text-align:center;margin-bottom:18px }
+        .login-hero h1 { color:#e74c3c;font-size:32px;margin:0 0 6px }
+        .login-hero p { color:#666;margin:0 0 18px }
+        .form-group input { background:#eef6ff; border-radius:8px; padding:14px; border:1px solid #e6eef8 }
+        .register-link { color:#6b2aa6; text-decoration:underline; }
+        .login-btn { padding:10px 18px; border-radius:8px }
+    </style>
+
+    <div class="login-card">
+        <div class="login-hero">
+            <h1><i class="fas fa-sign-in-alt" style="transform:rotate(0deg);margin-right:8px;color:#e74c3c;font-size:32px"></i>Login</h1>
+            <p>Sign in to access your account</p>
+        </div>
+
+        <form id="loginForm" action="#" method="POST">
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope" style="margin-right:8px;color:#222;"></i> Email</label>
+                <input id="email" name="email" type="email" required placeholder="">
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock" style="margin-right:8px;color:#222;"></i> Password</label>
+                <input id="password" name="password" type="password" required placeholder="">
+            </div>
+
+            <button class="btn btn-primary login-btn" type="submit">Login</button>
+        </form>
+
+        <div style="margin-top:1rem;text-align:center;color:#6b7280;">Don't have an account? <a class="register-link" href="register.html">Register here</a></div>
+        <div style="text-align:center;margin-top:0.8rem;"><a href="admin_login.html">Admin Login</a></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script>
+        (function(){
+            document.addEventListener('DOMContentLoaded', () => {
+                const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+                if (!admin) return;
+                const banner = document.createElement('div');
+                banner.style.cssText = 'position:fixed;right:20px;bottom:20px;background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.08);z-index:9999;display:flex;gap:8px;align-items:center;';
+                banner.innerHTML = `<strong style="color:#e74c3c">Admin: ${admin.name}</strong><button id="adminBackBtn" class="btn btn-outline">Back to Admin</button><button id="adminQuickLogout" class="btn btn-warning">Logout Admin</button>`;
+                document.body.appendChild(banner);
+                document.getElementById('adminBackBtn').addEventListener('click', () => { window.location.href = 'admin_dashboard.html'; });
+                document.getElementById('adminQuickLogout').addEventListener('click', () => { localStorage.removeItem('currentAdmin'); if (typeof updateAdminNav === 'function') updateAdminNav(); banner.remove(); showAlert('Admin logged out', 'info'); });
+            });
+        })();
+    </script>
+</body>
+</html>

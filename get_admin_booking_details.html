@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Booking Details (Static)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container dashboard">
+    <div id="adminBookingDetails"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id')) || null;
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const b = bookings.find(x => x.id === id);
+      const el = document.getElementById('adminBookingDetails');
+      if (!b) {
+        el.innerHTML = '<div class="alert alert-info">Booking not found.</div>';
+        return;
+      }
+      const user = users.find(u => u.id === b.user_id) || { name: 'Unknown', email: '', phone: '' };
+      el.innerHTML = `<div class="dashboard-card"><h3>Booking #${b.id}</h3><p><strong>User:</strong> ${user.name} (${user.email})</p><p><strong>Phone:</strong> ${user.phone}</p><p><strong>Event:</strong> ${b.event_type}</p><p><strong>Date:</strong> ${b.event_date} ${b.event_time}</p><p><strong>Guests:</strong> ${b.guests}</p><p><strong>Venue:</strong> ${b.venue}</p><p><strong>Total:</strong> ₹${parseFloat(b.total_cost).toFixed(2)}</p><p><strong>Status:</strong> <span class="status-badge status-${b.status.toLowerCase()}">${b.status}</span></p></div>`;
+    });
+  </script>
+</body>
+</html>

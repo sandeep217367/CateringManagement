@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catering - Royal Catering</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Category nav under Choose Menu */
+        .menu-category-nav{ display:flex; gap:10px; align-items:center; margin:12px 0 18px; flex-wrap:wrap }
+        .menu-category-nav .cat-btn{ background:transparent;border:1px solid transparent;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;color:#c2410c }
+        .menu-category-nav .cat-btn.active{ background:#ef4444;color:#fff;border-color:rgba(0,0,0,0.04); box-shadow:0 6px 18px rgba(239,68,68,0.12) }
+        @media(max-width:720px){ .menu-category-nav{ justify-content:flex-start } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fas fa-utensils"></i> Royal Catering</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="index.html">Home</a></li>
+                <li><a class="nav-link" href="view_booking.html">My Bookings</a></li>
+                <li><a class="nav-link" href="logout.html">Logout</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="booking-form">
+        <div class="booking-header"><h2>Book Catering</h2></div>
+        <div class="booking-content container">
+            <form id="bookingForm" action="#" method="POST">
+                <div class="booking-step active">
+                    <h3>Step 1: Details</h3>
+                    <div class="form-group"><label for="event_type">Event Type</label>
+                        <select id="event_type" name="event_type" required>
+                            <option value="" disabled selected>Select Event Type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="graduation">Graduation</option>
+                            <option value="festival">Festival</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="guests">Number of Guests</label><input id="guests" name="guests" type="number" required min="1" value="50"></div>
+                    <div class="form-group"><label for="event_date">Event Date</label><input id="event_date" name="event_date" type="date" required></div>
+                    <div class="form-group"><label for="event_time">Event Time</label><input id="event_time" name="event_time" type="time" required></div>
+                    <div class="form-group"><label for="venue">Venue</label><input id="venue" name="venue" required></div>
+                </div>
+
+                <div class="booking-step">
+                    <h3>Step 2: Choose Menu</h3>
+                    <!-- Category nav (All / Vegetarian / Non-Vegetarian / Dessert / Beverage) -->
+                    <div id="menuCategoryNav" class="menu-category-nav" aria-label="Menu categories">
+                        <button type="button" class="cat-btn active" data-cat="all">All</button>
+                        <button type="button" class="cat-btn" data-cat="Vegetarian">Vegetarian</button>
+                        <button type="button" class="cat-btn" data-cat="Non-Vegetarian">Non-Vegetarian</button>
+                        <button type="button" class="cat-btn" data-cat="Dessert">Dessert</button>
+                        <button type="button" class="cat-btn" data-cat="Beverage">Drinks</button>
+                    </div>
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- menu items populated by app.js -->
+                    </div>
+                    <div class="price-summary">
+                        <div class="price-items"></div>
+                        <div class="price-total"></div>
+                    </div>
+                </div>
+
+                <div class="booking-step">
+                    <h3 style="color: #ef4444; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-check-circle"></i> Review & Confirm
+                    </h3>
+                    
+                    <div class="booking-summary">
+                        <h4>Booking Summary</h4>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Event Type:</span>
+                                <span id="summary_event_type">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Date & Time:</span>
+                                <span id="summary_datetime">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Number of Guests:</span>
+                                <span id="summary_guests">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Venue:</span>
+                                <span id="summary_venue">-</span>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 24px;">Price Breakdown</h4>
+                        <div id="summary_items" class="summary-items">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="summary-total">
+                            <strong>Total</strong>
+                            <strong id="summary_total">₹0.00</strong>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 24px;">
+                            <label for="special_notes">Special Notes (Optional)</label>
+                            <textarea id="special_notes" name="special_notes" rows="4" placeholder="Any special requests or dietary requirements?"></textarea>
+                        </div>
+                    </div>
+                    <input type="hidden" name="total_cost" value="0">
+                </div>
+
+                <div class="booking-navigation">
+                    <button class="btn btn-secondary btn-prev">Previous</button>
+                    <div>
+                        <button class="btn btn-primary btn-next">Next</button>
+                        <button class="btn btn-success" id="submitBooking" type="submit">Confirm Booking</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Update booking summary
+        function updateBookingSummary() {
+            // Update event details
+            document.getElementById('summary_event_type').textContent = document.getElementById('event_type').value || '-';
+            document.getElementById('summary_guests').textContent = document.getElementById('guests').value || '-';
+            document.getElementById('summary_venue').textContent = document.getElementById('venue').value || '-';
+            
+            // Format date and time
+            const eventDate = document.getElementById('event_date').value;
+            const eventTime = document.getElementById('event_time').value;
+            let dateTimeStr = '-';
+            if (eventDate && eventTime) {
+                const date = new Date(eventDate + 'T' + eventTime);
+                dateTimeStr = date.toLocaleString('en-IN', { 
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+            document.getElementById('summary_datetime').textContent = dateTimeStr;
+
+            // Update selected items
+            const summaryItems = document.getElementById('summary_items');
+            const selectedItems = document.querySelectorAll('.menu-item.selected');
+            summaryItems.innerHTML = '';
+            
+            let total = 0;
+            selectedItems.forEach(item => {
+                const name = item.querySelector('h4').textContent;
+                const priceText = item.querySelector('.price').textContent;
+                const price = parseFloat(priceText.replace('₹', '').replace(',', '')) || 0;
+                const qty = parseInt(item.querySelector('.quantity-selector input').value) || 0;
+                const itemTotal = price * qty;
+                total += itemTotal;
+
+                if (qty > 0) {
+                    const div = document.createElement('div');
+                    div.className = 'item';
+                    div.innerHTML = `
+                        <span><span class="qty">${qty}x</span>${name}</span>
+                        <span class="price">₹${itemTotal.toFixed(2)}</span>
+                    `;
+                    summaryItems.appendChild(div);
+                }
+            });
+
+            // Update total
+            document.getElementById('summary_total').textContent = `₹${total.toFixed(2)}`;
+            document.querySelector('input[name="total_cost"]').value = total;
+        }
+
+        // Wire up form field changes to update summary
+        document.querySelectorAll('#bookingForm input, #bookingForm select').forEach(el => {
+            el.addEventListener('change', updateBookingSummary);
+        });
+
+        // Call initially and after menu selection changes
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBookingSummary();
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.target.classList.contains('selected') || 
+                        mutation.target.classList.contains('menu-item')) {
+                        updateBookingSummary();
+                    }
+                });
+            });
+            
+            const menuGrid = document.getElementById('menuGrid');
+            if (menuGrid) {
+                observer.observe(menuGrid, { 
+                    subtree: true, 
+                    attributes: true, 
+                    attributeFilter: ['class', 'value'] 
+                });
+            }
+        });
+
+        (function(){
+            document.addEventListener('DOMContentLoaded', () => {
+                const admin = JSON.parse(localStorage.getItem('currentAdmin') || 'null');
+                if (!admin) return;
+                const banner = document.createElement('div');
+                banner.style.cssText = 'position:fixed;right:20px;bottom:20px;background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.08);z-index:9999;display:flex;gap:8px;align-items:center;';
+                banner.innerHTML = `<strong style="color:#e74c3c">Admin: ${admin.name}</strong><button id="adminBackBtn" class="btn btn-outline">Back to Admin</button><button id="adminQuickLogout" class="btn btn-warning">Logout Admin</button>`;
+                document.body.appendChild(banner);
+                document.getElementById('adminBackBtn').addEventListener('click', () => { window.location.href = 'admin_dashboard.html'; });
+                document.getElementById('adminQuickLogout').addEventListener('click', () => { localStorage.removeItem('currentAdmin'); if (typeof updateAdminNav === 'function') updateAdminNav(); banner.remove(); showAlert('Admin logged out', 'info'); });
+            });
+        })();
+    </script>
+        <script>
+            (function(){
+                document.addEventListener('DOMContentLoaded', () => {
+                    // If an unauthenticated user somehow loaded this page, redirect to login with next
+                    const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                    if (!user) {
+                        window.location.href = 'login.html?next=booking.html';
+                    }
+                });
+            })();
+        </script>
+</body>
+</html>
